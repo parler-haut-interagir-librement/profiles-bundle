@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ff466ce6c16de0a7b89012cbe4ded20ba35482ce8d2dfcc0fb652b99277e11a7 -->
+<!-- phil-dev source-sha256=342cb854ef936a1dc430313d1f4632ce15efad093715284ba04b7ee256c63c7f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/profiles-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## Non publié
+
+La prochaine version est la 0.1.1-alpha.
+
+### Ajouté
+
+- Les gabarits Twig `@PhilProfiles/profile.html.twig` et `directory.html.twig`, avec leur propre mise en page et
+  leurs messages anglais et français dans le domaine `phil_profiles` : seuls les liens vérifiés sont marqués
+  `rel="me"`, le propriétaire voit à qui chaque champ se montre, les étiquettes des champs viennent du domaine
+  `phil_profiles_fields` de l'application, et la `Person` de schema.org est encodée pour qu'aucun texte d'un membre
+  ne ferme son élément script.
+
+### Modifié
+
+- Exige `phil/url` 0.1.6-alpha, publiée en même temps que cette version ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.0-alpha - 2026-12-02
 
