@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=342cb854ef936a1dc430313d1f4632ce15efad093715284ba04b7ee256c63c7f -->
+<!-- phil-dev source-sha256=a5f5984c20320cbf6a854d72b4b2eacdbed51494c2be174d3a62dd19766f5d28 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,35 @@ Tous les changements notables de `phil/profiles-bundle` seront consignés dans c
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.0-alpha - 2026-12-16
 
-La prochaine version est la 0.1.1-alpha.
+### Modifié
+
+- `ProfileRepositoryInterface::markVerified()` : marque vérifiés les liens du profil tel qu'il est gardé maintenant,
+  lu et écrit en une seule étape atomique, et le rend, ou null quand il n'existe plus ; un dépôt de l'application
+  l'implémente. `LinkVerifier` écrit ses marques par elle, et non plus par `save()`.
+- Exige `doctrine/dbal` 4.6 directement, pour le mode de verrou de cette lecture ; `doctrine/orm` l'apportait déjà.
+- Exige `phil/url` 0.2, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+
+### Sécurité
+
+- Une vérification de liens ne ramène plus un lien retiré pendant ses requêtes. `LinkVerifier` relisait le profil
+  après les requêtes, mais Doctrine répondait de sa carte d'identité, avec les liens d'avant, et l'enregistrement les
+  réécrivait : un lien public que le membre venait de retirer revenait sur sa page. Le dépôt Doctrine relit
+  maintenant la ligne sous un verrou d'écriture, dans la transaction qui écrit les marques.
+- Une redirection ne prête plus sa preuve au lien donné. `HttpLinkChecker` suivait jusqu'à trois redirections, puis
+  attribuait à l'adresse donnée par le membre les liens `rel="me"` de la page où il aboutissait, où qu'elle soit, et
+  résolvait ses liens relatifs à partir de l'adresse donnée. Une page servie depuis une autre origine que celle du
+  lien — hôte, port ou schéma — ne renvoie maintenant vers rien ; seul le passage de `http` à `https` sur le même hôte
+  est suivi. Ses liens relatifs sont résolus à partir de l'adresse d'où elle est servie.
+- Exige `symfony/http-client` et `symfony/http-foundation` en 8.2.2 : les versions de sécurité de Symfony du 2026-12-16
+  corrigent les avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/http-client`
+  `CVE-2026-151740` (élevé), `CVE-2026-149624`, `CVE-2026-149625`, `CVE-2026-149634`, `CVE-2026-149651`,
+  `CVE-2026-149652`, `CVE-2026-151737`, `CVE-2026-151741` et `CVE-2026-149626` ; `symfony/http-foundation`
+  `CVE-2026-149603` (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`,
+  `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267`.
+
+## 0.1.1-alpha - 2026-12-08
 
 ### Ajouté
 
