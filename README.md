@@ -1,5 +1,7 @@
 # phil/profiles-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/profiles-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/profiles-bundle)
+
 **Member profile pages in Symfony: each part shown to the audience its member picks, declared fields, an opt-in
 directory, links verified by rel="me".**
 
@@ -89,7 +91,7 @@ $found = $pages->directory(Viewer::member('member-42'), ['city' => 'laval']);
 
 ## Requirements
 
-PHP 8.5 or later with `ext-dom` and `ext-mbstring`, Symfony 8.2 or later, and Doctrine ORM 3.8 or later for the
+PHP 8.5 or later with `ext-dom` and `ext-mbstring`, Symfony 8.2.2 or later, and Doctrine ORM 3.8 or later for the
 Doctrine store.
 
 ## Contributing
