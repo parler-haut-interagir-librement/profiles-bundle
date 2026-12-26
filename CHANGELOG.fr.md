@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3c2b6c278c66325234fb09347bf1bf6d45b664d7cc7fb936298b432f955cdbc1 -->
+<!-- phil-dev source-sha256=77e28c27b99d1157b2e99d5213f1e9da474e19c682d4840bca1b99a49715e1a9 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,34 @@
 Tous les changements notables de `phil/profiles-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.4.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Les liens `rel="me"` d'une page dont l'arbre prendrait trop de mémoire ou de temps ne sont pas lus, comme `HtmlGuard`
+  de `phil/safe-http` 0.6.0-alpha, maintenant exigé, le dit avant l'analyse : une telle page ne renvoie pas. Une page de
+  9 Kio, 250 éléments de mise en forme laissés ouverts avant 1 700 paragraphes, prenait 180 Mio et tuait le processus
+  qui vérifiait les liens d'un membre, ce qu'aucun `catch` ne voit ; des éléments imbriqués ou des attributs le
+  retenaient des minutes.
+
+### Ajouté
+
+- `ProfilesPrivacy` : avec `phil/privacy-bundle` 0.6.4 ou plus récent, le profil, les champs et les anciens noms d'un
+  membre font partie de ses demandes d'accès et d'effacement, qui les laissaient de côté tant que l'application
+  n'écrivait pas les siens.
+- `Profiles::export()` donne le profil, les champs et les anciens noms d'un membre, quelle qu'en soit l'audience.
+
+### Corrigé
+
+- `Profiles::erase()` supprime les champs et les anciens noms restés sans profil après un effacement interrompu : le
+  suivant s'arrêtait au profil manquant et les gardait.
 
 ## 0.2.2-alpha - 2026-12-22
 

@@ -6,6 +6,32 @@ All notable changes to `phil/profiles-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-26
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.4.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Security
+
+- The `rel="me"` links of a page whose tree would take too much memory or time are not read, as `HtmlGuard` of
+  `phil/safe-http` 0.6.0-alpha, now required, tells before the page is parsed: such a page does not link back. A page of
+  9 KiB, 250 formatting elements left open before 1,700 paragraphs, took 180 MiB and killed the process that verified
+  the links of a member, which no `catch` sees; nested elements or attributes held it for minutes.
+
+### Added
+
+- `ProfilesPrivacy`: with `phil/privacy-bundle` 0.6.4 or later, a member's profile, fields and former names are part of
+  their access and erasure requests, which left them out until the application wrote its own exporter and eraser.
+- `Profiles::export()` gives a member's profile, fields and former names, whatever their audience.
+
+### Fixed
+
+- `Profiles::erase()` removes the fields and the former names left without a profile by an erasure cut short: the next
+  one stopped at the missing profile and kept them.
+
 ## 0.2.2-alpha - 2026-12-22
 
 ### Security
